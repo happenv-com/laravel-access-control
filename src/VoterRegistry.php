@@ -57,7 +57,7 @@ final class VoterRegistry
 
     public function registerCallback(PermissionDefinition $permission, Closure $voter): void
     {
-        $identifier = spl_object_hash($voter);
+        $identifier = spl_object_id($voter);
 
         if (isset($this->voters[self::class][$permission->value][$identifier])) {
             return;
