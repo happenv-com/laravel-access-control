@@ -82,7 +82,7 @@ Building a [Filament](https://filamentphp.com) panel? **[happenv-com/filament-ac
 
 | Package  | Versions  |
 |----------|-----------|
-| PHP      | 8.3 – 8.5 |
+| PHP      | 8.3 – 8.6 |
 | Laravel  | 12, 13    |
 
 ## Installation

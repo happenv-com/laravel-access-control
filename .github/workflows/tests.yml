@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.3', '8.4', '8.5']
+        php: ['8.3', '8.4', '8.5', '8.6']
         laravel: ['12.*', '13.*']
         stability: [prefer-lowest, prefer-stable]
         include:
@@ -56,6 +56,8 @@ jobs:
           # The lowest dependency set predates PHP 8.5 and only reports its
           # deprecations there.
           - php: '8.5'
+            stability: prefer-lowest
+          - php: '8.6'
             stability: prefer-lowest
 
     steps:
