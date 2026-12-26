@@ -59,6 +59,10 @@ jobs:
             stability: prefer-lowest
           - php: '8.6'
             stability: prefer-lowest
+          # Pest 4 pulls a paratest that refuses PHP 8.6, and Pest 5 has no Laravel
+          # plugin for Laravel 12.
+          - php: '8.6'
+            laravel: '12.*'
 
     steps:
       - name: Checkout code
