@@ -2,6 +2,22 @@
 
 All notable changes to `laravel-access-control` are documented in this file. Each section is written automatically from the GitHub release notes when a release is published — do not edit it by hand.
 
+## v3.1.4 - 2026-12-26
+
+<!-- Release notes generated using configuration in .github/release.yml at 3.x -->
+### What's Changed
+
+#### Other
+
+* chore(deps): Bump the github-actions group with 2 updates by @dependabot[bot] in https://github.com/happenv-com/laravel-access-control/pull/40
+* chore(deps): Bump trufflesecurity/trufflehog from 3.99.8 to 3.99.9 in the github-actions group by @dependabot[bot] in https://github.com/happenv-com/laravel-access-control/pull/41
+* chore(deps): Bump trufflesecurity/trufflehog from 3.99.9 to 3.100.0 in the github-actions group by @dependabot[bot] in https://github.com/happenv-com/laravel-access-control/pull/42
+* chore(deps): Bump the github-actions group with 2 updates by @dependabot[bot] in https://github.com/happenv-com/laravel-access-control/pull/43
+* chore(deps): Bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 in the github-actions group by @dependabot[bot] in https://github.com/happenv-com/laravel-access-control/pull/44
+* fix: no spl_object_hash() deprecation on PHP 8.6 by @webard in https://github.com/happenv-com/laravel-access-control/pull/46
+
+**Full Changelog**: https://github.com/happenv-com/laravel-access-control/compare/v3.1.3...v3.1.4
+
 ## v3.1.3 - 2026-11-11
 
 <!-- Release notes generated using configuration in .github/release.yml at 3.x -->
