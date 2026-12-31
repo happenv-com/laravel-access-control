@@ -92,6 +92,16 @@ describe('permission:graph', function (): void {
             ->and(json_decode($output, true)['nodes'][0]['label'])->toBe('Jan <comment>boss</comment> a\\<b');
     });
 
+    it('leaves no control character of a label for the terminal to act on', function (string $format): void {
+        $this->user->update(['name' => "Ja\e[1mn\x07 \u{9B}Żółć"]);
+
+        [$exitCode, $output] = permissionGraph(['principal' => $this->user->id, '--format' => $format]);
+
+        expect($exitCode)->toBe(0)
+            ->and($output)->toContain('Ja[1mn Żółć')
+            ->and(preg_match('/[^\P{Cc}\n]/u', $output))->toBe(0);
+    })->with(['tree', 'mermaid', 'dot']);
+
     it('loads the principal through the guard it is given', function (): void {
         config([
             'auth.providers.users.model' => null,
