@@ -133,11 +133,12 @@ final class MermaidRenderer implements DiagramRenderer
     }
 
     /**
-     * Mermaid's entity codes for what would end a quoted label or read as markup.
+     * Mermaid's entity codes for what would end a quoted label or read as markup — and for `%`:
+     * Mermaid looks for its directives in the whole text before it parses it, quoted labels included.
      */
     private function escape(string $text): string
     {
-        $escaped = str_replace(['"', '<', '>', "\r\n", "\n", "\r"], ['#quot;', '#lt;', '#gt;', ' ', ' ', ' '], $text);
+        $escaped = str_replace(['"', '<', '>', '%', "\r\n", "\n", "\r"], ['#quot;', '#lt;', '#gt;', '#37;', ' ', ' ', ' '], $text);
 
         // An empty quoted label does not parse; a space draws the same nothing.
         return $escaped === '' ? ' ' : $escaped;
