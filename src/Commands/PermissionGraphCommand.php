@@ -50,7 +50,7 @@ final class PermissionGraphCommand extends Command
             )->forSchema((int) $version);
 
             // Raw: a label is data, and the console would read `<comment>` in it as a style.
-            $this->output->writeln($diagrams->render($diagram, (string) $this->option('format')), OutputInterface::OUTPUT_RAW);
+            $this->output->writeln($this->printable($diagrams->render($diagram, (string) $this->option('format'))), OutputInterface::OUTPUT_RAW);
         } catch (InvalidArgumentException $exception) {
             $this->error($exception->getMessage());
 
@@ -58,6 +58,19 @@ final class PermissionGraphCommand extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    /**
+     * The text without control characters, line breaks and tabs aside: raw output leaves them to the
+     * terminal, and a label — an account's name, a role's — is written by whoever may edit it, not by
+     * the operator reading the graph.
+     *
+     * Matched as bytes, C1 controls by their UTF-8 form, so a label that is not valid UTF-8 is still
+     * cleaned.
+     */
+    private function printable(string $text): string
+    {
+        return (string) preg_replace('/[\x00-\x08\x0B-\x1F\x7F]|\xC2[\x80-\x9F]/', '', $text);
     }
 
     /**
