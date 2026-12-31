@@ -133,6 +133,23 @@ describe('MermaidRenderer', function (): void {
                 n2 --x|"conflicts with: four eyes"| n3
             MERMAID);
     });
+
+    it('leaves no directive of Mermaid in a label', function (): void {
+        $label = '%%{init: {}}%% 50%';
+
+        $diagram = new PermissionDiagram(DiagramKind::Principal, [
+            new DiagramCluster('group:a', $label),
+        ], [
+            new DiagramNode('principal', NodeKind::Principal, $label),
+            new DiagramNode('permission:a', NodeKind::Permission, $label, cluster: 'group:a'),
+        ], [
+            new DiagramEdge('principal', 'permission:a', EdgeKind::Stores, $label),
+        ]);
+
+        expect((new MermaidRenderer)->render($diagram))
+            ->not->toContain('%')
+            ->toContain('n0(["#37;#37;{init: {}}#37;#37; 50#37;"])');
+    });
 });
 
 describe('TreeRenderer on a principal', function (): void {
