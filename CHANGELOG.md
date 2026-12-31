@@ -2,6 +2,23 @@
 
 All notable changes to `laravel-access-control` are documented in this file. Each section is written automatically from the GitHub release notes when a release is published — do not edit it by hand.
 
+## v3.1.5 - 2026-12-31
+
+<!-- Release notes generated using configuration in .github/release.yml at 3.x -->
+### What's Changed
+
+#### Fixes
+
+* fix: the gate refuses an account that cannot be asked for its permissions by @webard in https://github.com/happenv-com/laravel-access-control/pull/47
+* fix: permission:graph prints no control characters from a label by @webard in https://github.com/happenv-com/laravel-access-control/pull/48
+* fix: a label in a Mermaid diagram cannot carry a directive by @webard in https://github.com/happenv-com/laravel-access-control/pull/49
+
+#### Other
+
+* chore(deps): Bump the github-actions group with 2 updates by @dependabot[bot] in https://github.com/happenv-com/laravel-access-control/pull/45
+
+**Full Changelog**: https://github.com/happenv-com/laravel-access-control/compare/v3.1.4...v3.1.5
+
 ## v3.1.4 - 2026-12-26
 
 <!-- Release notes generated using configuration in .github/release.yml at 3.x -->
