@@ -125,7 +125,7 @@ resolve(VoterRegistry::class)->register(
 
 ## Principals and roles
 
-The model the Gate checks (usually `User`) implements `AuthControllable`. Pick one trait:
+The model the Gate checks (usually `User`) implements `AuthControllable`; without the interface the Gate refuses it every registered permission. Pick one trait:
 
 | Trait | Use for | You implement |
 |---|---|---|
