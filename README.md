@@ -946,7 +946,7 @@ This allows different modules to add constraints to permissions without knowing 
 
 ## Model Setup
 
-The model on which authorization checks are performed (typically `User`) must implement the `AuthControllable` interface.
+The model on which authorization checks are performed (typically `User`) must implement the `AuthControllable` interface. The Gate refuses every registered permission to a signed-in account that does not implement it, including one that uses the traits below without the interface.
 
 This package provides three traits for managing permissions:
 

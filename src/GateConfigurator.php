@@ -36,19 +36,21 @@ final readonly class GateConfigurator
 
                     // Before the principal's own check, and for EVERY principal: an application
                     // may answer `hasPermissionTo()` itself (an administrator short-circuit) and
-                    // never reach the traits, and a principal that is not AuthControllable is not
-                    // asked at all. Asked on every call -- this closure outlives the request.
+                    // never reach the traits. Asked on every call -- this closure outlives the request.
                     if ($this->restrictions->isRestricted($permission)) {
                         return Response::deny($this->refusal($permission));
                     }
 
-                    if ($user instanceof AuthControllable && ! $user->hasPermissionTo($permission)) {
+                    // FAILS CLOSED: an account that cannot be asked holds nothing. Letting it through
+                    // would grant every permission to a second kind of account in the application, or
+                    // to a model that uses the traits and forgets the interface.
+                    if (! $user instanceof AuthControllable || ! $user->hasPermissionTo($permission)) {
                         return Response::deny($this->refusal($permission));
                     }
 
                     // Last, and for every account — also one answering hasPermissionTo() itself, which
-                    // never reaches the traits, and one that is not AuthControllable at all. The same
-                    // refusal as a missing grant: to the caller it is the same problem.
+                    // never reaches the traits. The same refusal as a missing grant: to the caller it
+                    // is the same problem.
                     if (! $this->conditions->metBy($permission, $user)) {
                         return Response::deny($this->refusal($permission));
                     }

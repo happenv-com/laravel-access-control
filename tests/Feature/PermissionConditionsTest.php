@@ -149,7 +149,7 @@ describe('the gate', function (): void {
         expect(Gate::forUser($account)->allows(ConditionRulePermission::Alone))->toBeTrue();
     });
 
-    it('evaluates an account that is not AuthControllable too', function (): void {
+    it('refuses an account that is not AuthControllable, whether or not it meets the condition', function (): void {
         $account = new class implements Authenticatable
         {
             use AuthenticatesInMemory;
@@ -159,7 +159,7 @@ describe('the gate', function (): void {
 
         Flags::raise($account);
 
-        expect(Gate::forUser($account)->allows(ConditionRulePermission::Alone))->toBeTrue();
+        expect(Gate::forUser($account)->allows(ConditionRulePermission::Alone))->toBeFalse();
     });
 
     it('refuses no user at all before anything else', function (): void {

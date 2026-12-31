@@ -11,7 +11,9 @@ use Happenv\LaravelAccessControl\Tests\Fixtures\Models\Product;
 use Happenv\LaravelAccessControl\Tests\Fixtures\Models\User;
 use Happenv\LaravelAccessControl\Tests\Fixtures\Permissions\ProductPermission;
 use Happenv\LaravelAccessControl\Tests\Fixtures\Voters\ProductVoter;
+use Happenv\LaravelAccessControl\Traits\HasRoles;
 use Happenv\LaravelAccessControl\VoterRegistry;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\Gate;
 
@@ -85,6 +87,37 @@ describe('GateConfigurator', function (): void {
             $this->actingAs($withoutPermissions);
 
             expect(Gate::inspect(ProductPermission::View)->message())->toBe('Unauthorized.');
+        });
+    });
+
+    describe('an account that is not AuthControllable', function (): void {
+        it('is refused in the words of a missing permission', function (Authenticatable $account): void {
+            expect(Gate::forUser($account)->inspect(ProductPermission::View)->message())->toBe('Unauthorized.')
+                ->and(Gate::forUser($account)->allows(ProductPermission::Delete))->toBeFalse();
+        })->with([
+            'a plain account' => fn (): Authenticatable => new class extends Authenticatable {},
+            'an account using a trait without the interface' => fn (): Authenticatable => new class extends Authenticatable
+            {
+                use HasRoles;
+
+                public function getRoles(): iterable
+                {
+                    return [];
+                }
+            },
+        ]);
+
+        it('is refused before any voter is asked', function (): void {
+            $asked = false;
+
+            $this->voterRegistry->register(ProductPermission::View, function () use (&$asked): Response {
+                $asked = true;
+
+                return Response::allow();
+            });
+
+            expect(Gate::forUser(new class extends Authenticatable {})->allows(ProductPermission::View))->toBeFalse()
+                ->and($asked)->toBeFalse();
         });
     });
 
